@@ -52,7 +52,7 @@ function showForm(type) {
         login.style.display = "block";
         register.style.display = "none";
 
-    } 
+    }
     else if (type === "register") {
 
         login.style.display = "none";
@@ -108,3 +108,93 @@ document.addEventListener("keydown", function(event) {
     }
 
 });
+
+
+// ========================================
+// POST A NOTICE FUNCTION
+// ========================================
+
+const postNoticeForm = document.querySelector("#submit form");
+
+if (postNoticeForm) {
+
+    postNoticeForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        // GET FORM VALUES
+        const title = document.getElementById("title").value.trim();
+        const category = document.getElementById("category").value;
+        const date = document.getElementById("date").value;
+        const message = document.getElementById("message").value.trim();
+        const email = document.getElementById("email").value.trim();
+
+        // CHECK REQUIRED FIELDS
+        if (!title || !message || !email) {
+            alert("Please complete all required fields.");
+            return;
+        }
+
+        // GET LATEST NOTICES CONTAINER
+        const noticeContainer = document.querySelector(".notice-container");
+
+        if (!noticeContainer) {
+            alert("Latest Notices section was not found.");
+            return;
+        }
+
+        // CREATE NEW NOTICE
+        const newNotice = document.createElement("article");
+        newNotice.classList.add("notice");
+
+        // NOTICE TITLE
+        const noticeTitle = document.createElement("h3");
+        noticeTitle.textContent = title;
+
+        // NOTICE CATEGORY
+        const noticeCategory = document.createElement("p");
+        noticeCategory.textContent =
+            "Category: " + category.charAt(0).toUpperCase() + category.slice(1);
+
+        // NOTICE DATE
+        const noticeDate = document.createElement("p");
+
+        if (date) {
+            noticeDate.textContent = "Date: " + date;
+        } else {
+            noticeDate.textContent = "Date: Not specified";
+        }
+
+        // NOTICE MESSAGE
+        const noticeMessage = document.createElement("p");
+        noticeMessage.textContent = message;
+
+        // NOTICE EMAIL
+        const noticeEmail = document.createElement("p");
+        noticeEmail.textContent = "Posted by: " + email;
+
+        // ADD ELEMENTS TO NOTICE
+        newNotice.appendChild(noticeTitle);
+        newNotice.appendChild(noticeCategory);
+        newNotice.appendChild(noticeDate);
+        newNotice.appendChild(noticeMessage);
+        newNotice.appendChild(noticeEmail);
+
+        // ADD NOTICE TO THE TOP OF THE LIST
+        noticeContainer.prepend(newNotice);
+
+        // SUCCESS MESSAGE
+        alert("Your notice has been posted successfully!");
+
+        // CLEAR FORM
+        postNoticeForm.reset();
+
+        // SCROLL TO LATEST NOTICES
+        document.getElementById("notices").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+}

@@ -1,188 +1,373 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Notices</title>
+    <title>Anduyan National High School</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-    <!-- HEADER -->
-    <header class="header" id="home">
+<!-- SPLASH SCREEN -->
+<div class="splash-screen" id="splashScreen" role="dialog" aria-label="Welcome to Anduyan National High School">
+    <button class="splash-skip" type="button" id="skipSplash">Skip</button>
 
-        <div class="logo">
-            <h1>Campus Notices</h1>
-
-            <div class="school-brand">
-                <img src="logoo.jpg" alt="Anduyan National High School Logo">
-                <p>Anduyan National High School</p>
-            </div>
+    <div class="splash-content">
+        <div class="splash-logo-wrap">
+            <img src="logoo.jpg" class="splash-logo" alt="Anduyan National High School seal">
         </div>
 
-        <!-- NAVIGATION -->
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#notices">Notices</a></li>
-            </ul>
-        </nav>
+        <p class="splash-eyebrow">Welcome to</p>
+        <h1>Anduyan National High School</h1>
+        <div class="splash-line"></div>
+        <p class="splash-motto">Cradle of Wisdom and Excellence</p>
+    </div>
+</div>
 
+<div class="container">
+
+    <!-- TOP INFORMATION BAR -->
+    <div class="topbar">
+        <span>Anduyan, Tubao, La Union</span>
+        <span>anduyannhs@dmmmsu.edu.ph</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="logoo.jpg" class="logo" alt="School Logo">
+
+        <div class="header-text">
+            <h1>Anduyan National High School</h1>
+            <p>--------CRADLE OF WISDOM AND EXCELLENCE--------</p>
+        </div>
     </header>
 
-    <main class="container">
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="active">HOME</a>
+            <a href="about.html">ABOUT US</a>
+            <a href="facilities.html">FACILITIES</a>
+            <a href="gradelevel.html">GRADE LEVEL</a>
+            <a href="contact.html">CONTACT US</a>
+        </div>
 
-        <div class="main-layout">
+        <div class="nav-right">
+            <a href="#" onclick="showForm('login'); return false;">LOG IN</a>
+            <a href="#" onclick="showForm('register'); return false;">REGISTRATION</a>
+        </div>
+    </nav>
 
-            <!-- LEFT SIDE -->
-            <div class="left-column">
+    <!-- LOGIN AND REGISTRATION MODAL -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-box">
 
-                <!-- CAMPUS GALLERY -->
-                <section class="gallery-section">
+            <button class="close-btn" onclick="closeForm()">&times;</button>
 
-                    <h2>Welcome to Anduyan National High School Campus Bulletin</h2>
+            <!-- LOGIN FORM -->
+            <div id="loginForm">
+                <h2>LOG IN</h2>
+                <p>Welcome back to Anduyan National High School!</p>
 
-                    <p class="subtitle">
-                        The Campus Bulletin provides important school information,
-                        highlights student and institutional achievements, and
-                        showcases various school activities.
-                    </p>
+                <form onsubmit="event.preventDefault(); alert('Login form submitted!');">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
 
-                    <div class="gallery">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" required>
 
-                        <div class="gallery-item">
-                            <img src="EVENT.jpg" alt="School Achievement">
-                            <div class="gallery-label">School Achievement</div>
-                        </div>
+                    <button type="submit" class="auth-btn">LOG IN</button>
+                </form>
 
-                        <div class="gallery-item">
-                            <img src="info.jpg" alt="School Information">
-                            <div class="gallery-label">School Information</div>
-                        </div>
-
-                        <div class="gallery-item">
-                            <img src="NEWW.jpg" alt="School Activities">
-                            <div class="gallery-label">School Activities</div>
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <!-- LATEST NOTICES -->
-                <section class="notices-section" id="notices">
-
-                    <h2>Latest Notices</h2>
-                    <p class="subtitle">Stay updated with school announcements</p>
-
-                    <div class="notice-container">
-
-                        <article class="notice">
-                            <h3>Library Hours Extended</h3>
-                            <p>The library stays open until 9 PM during midterm week.</p>
-                        </article>
-
-                        <article class="notice">
-                            <h3>Upcoming School Activities</h3>
-                            <p>Students are encouraged to participate in school activities.</p>
-                        </article>
-
-                        <article class="notice">
-                            <h3>Enrollment Announcement</h3>
-                            <p>Monday - Thursday | 8:00 AM - 4:00 PM</p>
-                            <P>Don't forget to bring the required documents.</P>
-                        </article>
-
-                    </div>
-
-                </section>
-
+                <p class="switch-text">
+                    Don't have an account?
+                    <a href="#" onclick="showForm('register'); return false;">Register here</a>
+                </p>
             </div>
 
-            <!-- RIGHT SIDE -->
-            <div class="right-column">
+            <!-- REGISTRATION FORM -->
+            <div id="registerForm">
+                <h2>REGISTRATION</h2>
+                <p>Create your account to get started.</p>
 
-                <!-- POST A NOTICE FORM -->
-                <section class="form-section" id="submit">
+                <form onsubmit="event.preventDefault(); alert('Registration form submitted!');">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
 
-                    <h2>Post a Notice</h2>
-                    <p class="subtitle">Share an announcement with the school community</p>
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
 
-                    <form action="#" method="post">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create password" required>
 
-                        <div class="form-group">
-                            <label for="title">Title</label>
-                            <input type="text" id="title" name="title"
-                                placeholder="Enter notice title"
-                                required maxlength="100">
-                        </div>
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="Confirm password" required>
 
-                        <div class="form-group">
-                            <label for="category">Category</label>
-                            <select id="category" name="category">
-                                <option value="academic">Academic</option>
-                                <option value="event">Event</option>
-                                <option value="general">General</option>
-                            </select>
-                        </div>
+                    <button type="submit" class="auth-btn">REGISTER</button>
+                </form>
 
-                        <div class="form-group">
-                            <label for="date">Date</label>
-                            <input type="date" id="date" name="date">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message"
-                                rows="4"
-                                placeholder="Write your notice here..."
-                                required></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Your Email</label>
-                            <input type="email" id="email" name="email"
-                                placeholder="Enter your email"
-                                required>
-                        </div>
-
-                        <button type="submit">Post Notice</button>
-
-                    </form>
-
-                </section>
-
+                <p class="switch-text">
+                    Already have an account?
+                    <a href="#" onclick="showForm('login'); return false;">Log in here</a>
+                </p>
             </div>
 
         </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- LEFT CONTENT -->
+        <div class="left-content">
+
+            <!-- SCHOOL BANNER -->
+            <section class="hero">
+                <img src="anhs.jpg" alt="Anduyan National High School">
+                <div class="hero-overlay"></div>
+            </section>
+
+            <!-- LATEST NOTICES -->
+            <section class="notices-section" id="notices">
+
+                <h2>Latest Notices</h2>
+                <p class="subtitle">Stay updated with school announcements</p>
+
+                <div class="notice-container">
+
+                    <article class="notice">
+                        <h3>Library Hours Extended</h3>
+                        <p>The library stays open until 9 PM during midterm week.</p>
+                    </article>
+
+                    <article class="notice">
+                        <h3>Upcoming School Activities</h3>
+                        <p>Students are encouraged to participate in school activities.</p>
+                    </article>
+
+                    <article class="notice">
+                        <h3>Enrollment Announcement</h3>
+                        <p>Monday - Thursday | 8:00 AM - 4:00 PM</p>
+                        <p>Don't forget to bring the required documents.</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- POST A NOTICE FORM -->
+            <section class="post-notice-card" id="submit">
+
+                <h2>Post a Notice</h2>
+                <p class="subtitle">Share an announcement with the school community</p>
+
+                <form action="#" method="post">
+
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Enter notice title"
+                            required
+                            maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="academic">Academic</option>
+                            <option value="event">Event</option>
+                            <option value="general">General</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="4"
+                            placeholder="Write your notice here..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+
+                    <button type="submit">POST NOTICE</button>
+
+                </form>
+
+            </section>
+
+        </aside>
 
     </main>
 
-    <!-- FOOTER WITH ABOUT US -->
-    <footer id="about">
+    <!-- BOTTOM SECTION -->
+    <section class="bottom-section">
 
-        <div class="footer-about">
-            <h2>About Us</h2>
+        <!-- MISSION AND VISION -->
+        <div class="bottom-card priority">
 
-            <p>
-                Campus Notices is a platform designed to keep students
-                informed about the latest school announcements, upcoming
-                activities, achievements, and important school information.
-                It provides an easy way for the Anduyan National High School
-                community to stay updated.
-            </p>
+            <h3>MISSION AND VISION</h3>
+
+            <div class="vision">
+                <h5>DepEd Vision</h5>
+
+                <p>
+                    We dream of Filipinos who passionately love their country
+                    and whose values and competencies enable them to realize
+                    their full potential and contribute meaningfully to
+                    building the nation.
+                </p>
+
+                <p>
+                    As a learner-centered public institution, the Department
+                    of Education continuously improves itself to better
+                    serve its stakeholders.
+                </p>
+            </div>
+
+            <div class="mission">
+                <h5>DepEd Mission</h5>
+
+                <p>
+                    To protect and promote the right of every Filipino to
+                    quality, equitable, culture-based, and complete basic
+                    education where:
+                </p>
+
+                <ul>
+                    <li>
+                        Students learn in a child-friendly, gender-sensitive,
+                        safe, and motivating environment.
+                    </li>
+
+                    <li>
+                        Teachers facilitate learning and constantly nurture
+                        every learner.
+                    </li>
+
+                    <li>
+                        Administrators and staff ensure an enabling and
+                        supportive environment for effective learning.
+                    </li>
+
+                    <li>
+                        Family, community, and other stakeholders are actively
+                        engaged and share responsibility for developing
+                        lifelong learners.
+                    </li>
+                </ul>
+            </div>
+
         </div>
 
-        <div class="footer-bottom">
-            <p>Anduyan National High School</p>
-            <p>© 2026 Campus Notices. All Rights Reserved.</p>
+        <!-- SCHOOL HIGHLIGHTS -->
+        <div class="bottom-card highlights">
+
+            <h3>SCHOOL HIGHLIGHTS</h3>
+
+            <div class="highlight-images">
+
+                <div>
+                    <img src="SPORTS.jpg" alt="School Sports">
+                    <p>School Sports Competition</p>
+                </div>
+
+                <div>
+                    <img src="EVENT.jpg" alt="Academic Activities">
+                    <p>Academic Activities</p>
+                </div>
+
+                <div>
+                    <img src="ACTIVITY.jpg" alt="School Events">
+                    <p>School Events</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ANNOUNCEMENT DETAILS -->
+    <section class="announcement-details">
+
+        <h2>National Safety Week 2026</h2>
+
+        <p>
+            A safe school is more than a place of learning—it is a
+            community built on awareness, preparedness, inclusivity,
+            and care. Anduyan National High School officially marked
+            the opening of National School Safety Week 2026, bringing
+            together learners, teachers, and school personnel in
+            reaffirming their shared commitment to fostering a safe,
+            inclusive, and nurturing learning environment.
+
+            One of the highlights of the activity was the Recitation
+            of the "Panata para sa Ligtas, Inklusibo, at Maalagang
+            Paaralan," a meaningful pledge that strengthens our
+            collective responsibility to protect every learner,
+            respect every individual, and cultivate a culture of
+            safety, compassion, and accountability within our
+            school community.
+
+            As we observe National Safety Week, may we remember
+            that safety is not merely a promise we make, but a
+            responsibility we live every day.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-school">
+            <img src="logoo.jpg" alt="School Logo">
+
+            <div>
+                <h4>Anduyan National High School</h4>
+                <p>Anduyan, Tubao, La Union</p>
+            </div>
+        </div>
+
+        <div class="footer-motto">
+            "Safety First, Always!"
+        </div>
+
+        <div class="copyright">
+            © 2026 Anduyan National High School.
+            <p>All Rights Reserved.</p>
         </div>
 
     </footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="app.js"></script>
 
 </body>
 </html>

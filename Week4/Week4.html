@@ -10,11 +10,12 @@
 <body>
 
 <!-- SPLASH SCREEN -->
-<div class="splash-screen" id="splashScreen" role="dialog" aria-label="Welcome to Anduyan National High School">
+<div class="splash-screen" id="splashScreen">
     <button class="splash-skip" type="button" id="skipSplash">Skip</button>
+
     <div class="splash-content">
         <div class="splash-logo-wrap">
-            <img src="logoo.jpg" class="splash-logo" alt="Anduyan National High School seal">
+            <img src="logoo.jpg" class="splash-logo" alt="School Seal">
         </div>
         <p class="splash-eyebrow">Welcome to</p>
         <h1>Anduyan National High School</h1>
@@ -25,7 +26,7 @@
 
 <div class="container">
 
-    <!-- TOP INFORMATION BAR -->
+    <!-- TOP BAR -->
     <div class="topbar">
         <span>Anduyan, Tubao, La Union</span>
         <span>anduyannhs@dmmmsu.edu.ph</span>
@@ -41,9 +42,8 @@
         </div>
     </header>
 
-    <!-- NAVIGATION BAR -->
+    <!-- NAVIGATION -->
     <nav class="navbar">
-
         <div class="nav-left">
             <a href="index.html" class="active">HOME</a>
             <a href="about.html">ABOUT US</a>
@@ -56,35 +56,27 @@
             <a href="#" onclick="showForm('login'); return false;">LOG IN</a>
             <a href="#" onclick="showForm('register'); return false;">REGISTRATION</a>
         </div>
-
     </nav>
 
     <!-- LOGIN AND REGISTRATION MODAL -->
     <div class="auth-overlay" id="authOverlay">
-
         <div class="auth-box">
 
-            <!-- CLOSE BUTTON -->
             <button class="close-btn" onclick="closeForm()">&times;</button>
 
-            <!-- LOGIN FORM -->
+            <!-- LOGIN -->
             <div id="loginForm">
-
                 <h2>LOG IN</h2>
                 <p>Welcome back to Anduyan National High School!</p>
 
-                <form onsubmit="event.preventDefault(); alert('Login form submitted!');">
-
+                <form id="loginFormSubmit">
                     <label>Email Address</label>
                     <input type="email" placeholder="Enter your email" required>
 
                     <label>Password</label>
                     <input type="password" placeholder="Enter your password" required>
 
-                    <button type="submit" class="auth-btn">
-                        LOG IN
-                    </button>
-
+                    <button type="submit" class="auth-btn">LOG IN</button>
                 </form>
 
                 <p class="switch-text">
@@ -93,17 +85,14 @@
                         Register here
                     </a>
                 </p>
-
             </div>
 
-            <!-- REGISTRATION FORM -->
+            <!-- REGISTRATION -->
             <div id="registerForm">
-
                 <h2>REGISTRATION</h2>
                 <p>Create your account to get started.</p>
 
-                <form onsubmit="event.preventDefault(); alert('Registration form submitted!');">
-
+                <form id="registerFormSubmit">
                     <label>Full Name</label>
                     <input type="text" placeholder="Enter your full name" required>
 
@@ -111,15 +100,14 @@
                     <input type="email" placeholder="Enter your email" required>
 
                     <label>Password</label>
-                    <input type="password" placeholder="Create password" required>
+                    <input type="password" id="regPassword"
+                           placeholder="Create password" required>
 
                     <label>Confirm Password</label>
-                    <input type="password" placeholder="Confirm password" required>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm password" required>
 
-                    <button type="submit" class="auth-btn">
-                        REGISTER
-                    </button>
-
+                    <button type="submit" class="auth-btn">REGISTER</button>
                 </form>
 
                 <p class="switch-text">
@@ -128,78 +116,118 @@
                         Log in here
                     </a>
                 </p>
-
             </div>
 
         </div>
-
     </div>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- SCHOOL BANNER -->
-        <section class="hero">
-            <img src="anhs.jpg" alt="Anduyan National High School">
-            <div class="hero-overlay"></div>
-        </section>
+        <!-- LEFT SIDE -->
+        <div class="left-content">
 
-        <!-- RIGHT SIDEBAR -->
+            <!-- SCHOOL BANNER -->
+            <section class="hero">
+                <img src="anhs.jpg" alt="Anduyan National High School">
+                <div class="hero-overlay"></div>
+            </section>
+
+            <!-- LATEST NOTICES: BELOW BANNER -->
+            <section class="notices-section" id="notices">
+
+                <h2>Latest Notices</h2>
+                <p class="subtitle">
+                    Stay updated with school announcements
+                </p>
+
+                <div class="notice-container">
+
+                    <article class="notice">
+                        <h3>Library Hours Extended</h3>
+                        <p>
+                            The library stays open until 9 PM during
+                            midterm week.
+                        </p>
+                    </article>
+
+                    <article class="notice">
+                        <h3>Upcoming School Activities</h3>
+                        <p>
+                            Students are encouraged to participate
+                            in school activities.
+                        </p>
+                    </article>
+
+                    <article class="notice">
+                        <h3>Enrollment Announcement</h3>
+                        <p>
+                            Monday - Thursday | 8:00 AM - 4:00 PM
+                        </p>
+                        <p>
+                            Don't forget to bring the required documents.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
         <aside class="sidebar">
 
-            <!-- ANNOUNCEMENT -->
-            <div class="side-card">
+            <!-- POST A NOTICE -->
+            <section class="post-notice-card" id="submit">
 
-                <h3>ANNOUNCEMENT</h3>
+                <h2>POST A NOTICE</h2>
+                <p class="subtitle">
+                    Share an announcement with the school community
+                </p>
 
-                <div class="side-content">
+                <form id="postNoticeForm">
 
-                    <h4>ENROLLMENT IS NOW OPEN!</h4>
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title"
+                               placeholder="Enter notice title"
+                               maxlength="100" required>
+                    </div>
 
-                    <p>
-                        Anduyan National High School officially opens
-                        its doors for School Year 2026-2027!
-                    </p>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="Academic">Academic</option>
+                            <option value="Event">Event</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
 
-                    <p>
-                        Be part of a school that nurtures wisdom and excellence.
-                    </p>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date">
+                    </div>
 
-                    <h4>ENROLLMENT SCHEDULE:</h4>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message"
+                                  rows="4"
+                                  placeholder="Write your notice here..."
+                                  required></textarea>
+                    </div>
 
-                    <p>
-                        Monday - Thursday | 8:00 AM - 4:00 PM
-                    </p>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="Enter your email" required>
+                    </div>
 
-                    <p>
-                        Don't forget to bring the required documents.
-                    </p>
+                    <button type="submit">POST NOTICE</button>
 
-                    <p>
-                        We can't wait to welcome you back to school!
-                    </p>
+                </form>
 
-                </div>
-
-            </div>
-
-           
-            <div class="side-card">
-
-                <h3>MESSAGE</h3>
-
-                <div class="side-content">
-
-                    <p>
-                        Together, let's promote a safe and
-                        supportive learning environment!
-                    </p>
-
-                    <p class="signature">- Anduyan NHS</p>
-
-                </div>
-
-            </div>
+            </section>
 
         </aside>
 
@@ -214,7 +242,6 @@
             <h3>MISSION AND VISION</h3>
 
             <div class="vision">
-
                 <h5>DepEd Vision</h5>
 
                 <p>
@@ -229,11 +256,9 @@
                     of Education continuously improves itself to better
                     serve its stakeholders.
                 </p>
-
             </div>
 
             <div class="mission">
-
                 <h5>DepEd Mission</h5>
 
                 <p>
@@ -264,7 +289,6 @@
                         lifelong learners.
                     </li>
                 </ul>
-
             </div>
 
         </div>
@@ -330,14 +354,12 @@
     <footer class="footer">
 
         <div class="footer-school">
-
             <img src="logoo.jpg" alt="School Logo">
 
             <div>
                 <h4>Anduyan National High School</h4>
                 <p>Anduyan, Tubao, La Union</p>
             </div>
-
         </div>
 
         <div class="footer-motto">
@@ -353,7 +375,6 @@
 
 </div>
 
-<!-- CONNECT JAVASCRIPT FILE -->
 <script src="app.js"></script>
 
 </body>
