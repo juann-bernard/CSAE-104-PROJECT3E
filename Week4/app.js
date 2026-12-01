@@ -1,7 +1,7 @@
 
-// ========================================
-// SPLASH SCREEN
-// ========================================
+ // ========================================
+ // SPLASH SCREEN
+ // ========================================
 
 const splashScreen = document.getElementById("splashScreen");
 const skipSplash = document.getElementById("skipSplash");
@@ -194,6 +194,60 @@ if (postNoticeForm) {
             behavior: "smooth",
             block: "start"
         });
+
+    });
+
+}
+
+
+// ========================================
+// LIGHT AND DARK MODE TOGGLE
+// ========================================
+
+const themeToggle = document.getElementById("themeToggle");
+
+if (themeToggle) {
+
+    themeToggle.addEventListener("click", function() {
+
+        // SWITCH WEBSITE THEME
+        document.body.classList.toggle("dark-mode");
+
+        // CHECK CURRENT THEME
+        const isDarkMode = document.body.classList.contains("dark-mode");
+
+        // CHANGE EMOJI AND BUTTON LABEL
+        if (isDarkMode) {
+
+            // DARK MODE
+            themeToggle.textContent = "🌙";
+
+            themeToggle.setAttribute(
+                "aria-label",
+                "Switch to light mode"
+            );
+
+            themeToggle.setAttribute(
+                "title",
+                "Switch to light mode"
+            );
+
+        } else {
+
+            // LIGHT MODE
+            themeToggle.textContent = "☀️";
+
+            themeToggle.setAttribute(
+                "aria-label",
+                "Switch to dark mode"
+            );
+
+            themeToggle.setAttribute(
+                "title",
+                "Switch to dark mode"
+            );
+
+        }
 
     });
 

@@ -14,6 +14,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f3e9dc;
     color: #333;
+    transition: background .3s ease, color .3s ease;
 }
 
 .container {
@@ -246,6 +247,27 @@ body {
 .navbar .active {
     background: #e6ae20;
     color: #650b18;
+}
+
+/* SINGLE LIGHT AND DARK MODE BUTTON */
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    margin: 0 8px;
+    border: 1px solid #e7b52e;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: #e7b52e;
+    transform: rotate(20deg) scale(1.1);
 }
 
 /* LOGIN AND REGISTRATION */
@@ -715,6 +737,179 @@ body {
     line-height: 1.5;
 }
 
+/* ========================================
+   DARK MODE
+======================================== */
+
+body.dark-mode {
+    background: #171717;
+    color: #f1f1f1;
+}
+
+/* HEADER */
+body.dark-mode .header {
+    background: #252525;
+    border-bottom-color: #e7b52e;
+}
+
+body.dark-mode .header-text h1 {
+    color: #f2cf75;
+    text-shadow: none;
+}
+
+body.dark-mode .header-text p {
+    color: #ddd;
+}
+
+/* NAVIGATION */
+body.dark-mode .navbar {
+    background: #111;
+}
+
+/* TOP BAR */
+body.dark-mode .topbar {
+    background: #090909;
+}
+
+/* NOTICES */
+body.dark-mode .notices-section {
+    background: #252525;
+    border-color: #444;
+    border-top-color: #e7b52e;
+}
+
+body.dark-mode .notices-section h2 {
+    color: #f2cf75;
+}
+
+body.dark-mode .notices-section .subtitle {
+    color: #bbb;
+}
+
+body.dark-mode .notice {
+    background: #333;
+    border-color: #555;
+    border-left-color: #e7b52e;
+}
+
+body.dark-mode .notice h3 {
+    color: #f2cf75;
+}
+
+body.dark-mode .notice p {
+    color: #ddd;
+}
+
+/* POST A NOTICE */
+body.dark-mode .post-notice-card {
+    background: #252525;
+    border-color: #444;
+    border-top-color: #e7b52e;
+}
+
+body.dark-mode .post-notice-card h2 {
+    color: #f2cf75;
+}
+
+body.dark-mode .post-notice-card .subtitle {
+    color: #bbb;
+}
+
+body.dark-mode .post-notice-card label {
+    color: #f2cf75;
+}
+
+body.dark-mode .post-notice-card input,
+body.dark-mode .post-notice-card select,
+body.dark-mode .post-notice-card textarea {
+    background: #333;
+    color: white;
+    border-color: #666;
+}
+
+body.dark-mode .post-notice-card input::placeholder,
+body.dark-mode .post-notice-card textarea::placeholder {
+    color: #bbb;
+}
+
+body.dark-mode .post-notice-card option {
+    background: #333;
+    color: white;
+}
+
+/* BOTTOM SECTION */
+body.dark-mode .bottom-card {
+    background: #252525;
+    border-color: #444;
+}
+
+body.dark-mode .priority h5,
+body.dark-mode .priority p,
+body.dark-mode .priority ul,
+body.dark-mode .priority li {
+    color: #eee;
+}
+
+/* SCHOOL HIGHLIGHTS */
+body.dark-mode .highlight-images p {
+    color: #eee;
+}
+
+/* ANNOUNCEMENT */
+body.dark-mode .announcement-details {
+    background: #252525;
+    border-color: #444;
+}
+
+body.dark-mode .announcement-details h2 {
+    color: #f2cf75;
+}
+
+body.dark-mode .announcement-details p {
+    color: #eee;
+}
+
+/* LOGIN AND REGISTRATION */
+body.dark-mode .auth-box {
+    background: #252525;
+    color: white;
+}
+
+body.dark-mode .auth-box h2,
+body.dark-mode .auth-box label,
+body.dark-mode .close-btn {
+    color: #f2cf75;
+}
+
+body.dark-mode .auth-box input {
+    background: #333;
+    color: white;
+    border-color: #666;
+}
+
+body.dark-mode .auth-box input::placeholder {
+    color: #bbb;
+}
+
+body.dark-mode .auth-box .switch-text a {
+    color: #f2cf75;
+}
+
+body.dark-mode .auth-box p {
+    color: #ddd;
+}
+
+/* FOOTER */
+body.dark-mode .footer {
+    background: #090909;
+}
+
+/* THEME BUTTON */
+body.dark-mode .theme-toggle {
+    background: #333;
+    border-color: #e7b52e;
+}
+
 /* RESPONSIVE DESIGN */
 @media (max-width: 768px) {
 
@@ -753,6 +948,10 @@ body {
     .navbar a {
         padding: 12px 8px;
         font-size: 10px;
+    }
+
+    .theme-toggle {
+        margin: 5px;
     }
 
     .main-content {
