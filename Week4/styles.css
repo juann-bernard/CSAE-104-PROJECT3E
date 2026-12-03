@@ -214,9 +214,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 2%;
+    padding: 5px 2%;
     min-height: 45px;
-    gap: 5px;
+    gap: 10px;
 }
 
 .nav-left,
@@ -231,16 +231,18 @@ body {
 
 .nav-right {
     margin-left: auto;
+    gap: 5px;
 }
 
 .navbar a {
     display: block;
     color: white;
-    padding: 14px 18px;
+    padding: 14px 14px;
     font-size: 12px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .navbar a:hover,
@@ -249,11 +251,130 @@ body {
     color: #650b18;
 }
 
-/* SINGLE LIGHT AND DARK MODE BUTTON */
+/* SEARCH BAR DESIGN */
+.nav-search {
+    display: flex;
+    align-items: center;
+    width: 270px;
+    height: 39px;
+    padding: 4px 5px 4px 12px;
+    background: #fffaf0;
+    border: 2px solid #e7b52e;
+    border-radius: 30px;
+    gap: 7px;
+    transition: .3s ease;
+}
+
+.nav-search:focus-within {
+    width: 300px;
+    box-shadow: 0 0 0 4px rgba(231,181,46,.22);
+}
+
+.search-icon {
+    color: #710c1c;
+    font-size: 25px;
+    line-height: 1;
+    transform: rotate(-25deg);
+}
+
+.nav-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-size: 12px;
+}
+
+.nav-search input::placeholder {
+    color: #888;
+}
+
+.clear-search {
+    display: none;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #eee2d2;
+    color: #650b18;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.clear-search.visible {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-submit {
+    height: 29px;
+    padding: 0 12px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 20px;
+    background: #710c1c;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.search-submit:hover {
+    background: #e6ae20;
+    color: #650b18;
+}
+
+/* SEARCH RESULTS MESSAGE */
+.search-results-message {
+    margin: 15px 2%;
+    padding: 14px 18px;
+    background: #fffaf0;
+    border-left: 5px solid #e7b52e;
+    border-radius: 6px;
+    color: #650b18;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.search-results-message[hidden] {
+    display: none;
+}
+
+.search-no-results {
+    color: #b00020;
+    font-weight: bold;
+}
+
+/* SEARCH WORD HIGHLIGHT */
+.search-word-highlight {
+    background: #ffe36e;
+    color: #650b18;
+    padding: 2px 3px;
+    border-radius: 3px;
+    font-weight: bold;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* SEARCH MATCHED SECTION */
+.search-highlight {
+    outline: 3px solid #e7b52e !important;
+    outline-offset: 4px;
+    border-radius: 5px;
+}
+
+/* THEME TOGGLE */
 .theme-toggle {
     width: 36px;
     height: 36px;
-    margin: 0 8px;
+    flex-shrink: 0;
+    margin: 0 5px;
     border: 1px solid #e7b52e;
     border-radius: 50%;
     background: transparent;
@@ -421,10 +542,7 @@ body {
     left: 0;
     width: 100%;
     min-height: 85px;
-    background: linear-gradient(
-        transparent,
-        rgba(101,11,24,.95)
-    );
+    background: linear-gradient(transparent, rgba(101,11,24,.95));
     padding: 15px;
 }
 
@@ -737,16 +855,12 @@ body {
     line-height: 1.5;
 }
 
-/* ========================================
-   DARK MODE
-======================================== */
-
+/* DARK MODE */
 body.dark-mode {
     background: #171717;
     color: #f1f1f1;
 }
 
-/* HEADER */
 body.dark-mode .header {
     background: #252525;
     border-bottom-color: #e7b52e;
@@ -761,17 +875,35 @@ body.dark-mode .header-text p {
     color: #ddd;
 }
 
-/* NAVIGATION */
 body.dark-mode .navbar {
     background: #111;
 }
 
-/* TOP BAR */
 body.dark-mode .topbar {
     background: #090909;
 }
 
-/* NOTICES */
+body.dark-mode .nav-search {
+    background: #252525;
+}
+
+body.dark-mode .nav-search input {
+    color: white;
+}
+
+body.dark-mode .nav-search input::placeholder {
+    color: #bbb;
+}
+
+body.dark-mode .search-icon {
+    color: #f2cf75;
+}
+
+body.dark-mode .clear-search {
+    background: #444;
+    color: #f2cf75;
+}
+
 body.dark-mode .notices-section {
     background: #252525;
     border-color: #444;
@@ -800,7 +932,6 @@ body.dark-mode .notice p {
     color: #ddd;
 }
 
-/* POST A NOTICE */
 body.dark-mode .post-notice-card {
     background: #252525;
     border-color: #444;
@@ -837,7 +968,6 @@ body.dark-mode .post-notice-card option {
     color: white;
 }
 
-/* BOTTOM SECTION */
 body.dark-mode .bottom-card {
     background: #252525;
     border-color: #444;
@@ -850,12 +980,10 @@ body.dark-mode .priority li {
     color: #eee;
 }
 
-/* SCHOOL HIGHLIGHTS */
 body.dark-mode .highlight-images p {
     color: #eee;
 }
 
-/* ANNOUNCEMENT */
 body.dark-mode .announcement-details {
     background: #252525;
     border-color: #444;
@@ -869,7 +997,6 @@ body.dark-mode .announcement-details p {
     color: #eee;
 }
 
-/* LOGIN AND REGISTRATION */
 body.dark-mode .auth-box {
     background: #252525;
     color: white;
@@ -899,20 +1026,45 @@ body.dark-mode .auth-box p {
     color: #ddd;
 }
 
-/* FOOTER */
 body.dark-mode .footer {
     background: #090909;
 }
 
-/* THEME BUTTON */
 body.dark-mode .theme-toggle {
     background: #333;
     border-color: #e7b52e;
 }
 
-/* RESPONSIVE DESIGN */
-@media (max-width: 768px) {
+body.dark-mode .search-results-message {
+    background: #252525;
+    color: #f2cf75;
+    border-left-color: #e7b52e;
+}
 
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 8px;
+    }
+
+    .nav-left,
+    .nav-right {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-right {
+        margin-left: 0;
+    }
+
+    .nav-search {
+        width: 260px;
+    }
+}
+
+@media (max-width: 768px) {
     .topbar {
         flex-direction: column;
         gap: 5px;
@@ -932,7 +1084,7 @@ body.dark-mode .theme-toggle {
     .navbar {
         flex-direction: column;
         justify-content: center;
-        padding: 5px;
+        padding: 8px;
     }
 
     .nav-left,
@@ -950,8 +1102,13 @@ body.dark-mode .theme-toggle {
         font-size: 10px;
     }
 
-    .theme-toggle {
+    .nav-search {
+        width: min(90vw, 330px);
         margin: 5px;
+    }
+
+    .nav-search:focus-within {
+        width: min(90vw, 330px);
     }
 
     .main-content {
@@ -996,7 +1153,6 @@ body.dark-mode .theme-toggle {
 
 /* SMALL SCREENS */
 @media (max-width: 480px) {
-
     .hero {
         height: 200px;
     }

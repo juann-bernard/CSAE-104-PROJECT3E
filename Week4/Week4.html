@@ -53,17 +53,56 @@
         </div>
 
         <div class="nav-right">
+
+            <!-- SEARCH BAR -->
+            <form class="nav-search" id="noticeSearchForm" role="search">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search anything..."
+                    aria-label="Search website content"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    id="clearSearch"
+                    class="clear-search"
+                    aria-label="Clear search"
+                    title="Clear search"
+                >×</button>
+
+                <button
+                    type="submit"
+                    class="search-submit"
+                    aria-label="Search"
+                >Search</button>
+            </form>
+
             <a href="#" onclick="showForm('login'); return false;">LOG IN</a>
             <a href="#" onclick="showForm('register'); return false;">REGISTRATION</a>
 
-            <!-- SINGLE THEME TOGGLE -->
-            <button type="button"
-                    id="themeToggle"
-                    class="theme-toggle"
-                    aria-label="Switch to dark mode"
-                    title="Switch theme">☀️</button>
+            <!-- THEME TOGGLE -->
+            <button
+                type="button"
+                id="themeToggle"
+                class="theme-toggle"
+                aria-label="Switch to dark mode"
+                title="Switch theme"
+            >☀️</button>
         </div>
     </nav>
+
+    <!-- SEARCH RESULTS MESSAGE -->
+    <div
+        id="searchResultsMessage"
+        class="search-results-message"
+        role="status"
+        aria-live="polite"
+        hidden
+    ></div>
 
     <!-- LOGIN AND REGISTRATION MODAL -->
     <div class="auth-overlay" id="authOverlay">
@@ -319,25 +358,23 @@
         <h2>National Safety Week 2026</h2>
 
         <p>
-            A safe school is more than a place of learning—it is a
-            community built on awareness, preparedness, inclusivity,
-            and care. Anduyan National High School officially marked
-            the opening of National School Safety Week 2026, bringing
-            together learners, teachers, and school personnel in
-            reaffirming their shared commitment to fostering a safe,
-                       inclusive, and nurturing learning environment.
+            A safe school is more than a place of learning—a community built
+            on awareness, preparedness, inclusivity, and care. Anduyan
+            National High School officially marked the opening of National
+            School Safety Week 2026, bringing together learners, teachers,
+            and school personnel in reaffirming their shared commitment
+            to fostering a safe, inclusive, and nurturing learning environment.
 
-            One of the highlights of the activity was the Recitation
-            of the "Panata para sa Ligtas, Inklusibo, at Maalagang
-            Paaralan," a meaningful pledge that strengthens our
-            collective responsibility to protect every learner,
-            respect every individual, and cultivate a culture of
-            safety, compassion, and accountability within our
+            One of the highlights of the activity was the Recitation of the
+            "Panata para sa Ligtas, Inklusibo, at Maalagang Paaralan," a
+            meaningful pledge that strengthens our collective responsibility
+            to protect every learner, respect every individual, and cultivate
+            a culture of safety, compassion, and accountability within our
             school community.
 
-            As we observe National Safety Week, may we remember
-            that safety is not merely a promise we make, but a
-            responsibility we live every day.
+            As we observe National Safety Week, may we remember that safety
+            is not merely a promise we make, but a responsibility we live
+            every day.
         </p>
     </section>
 
