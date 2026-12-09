@@ -11,7 +11,7 @@
 
 <!-- SPLASH SCREEN -->
 <div class="splash-screen" id="splashScreen">
-    <button class="splash-skip" type="button" id="skipSplash">Skip</button>
+    <button class="splash-skip" id="skipSplash" type="button">Skip</button>
 
     <div class="splash-content">
         <div class="splash-logo-wrap">
@@ -44,71 +44,64 @@
 
     <!-- NAVIGATION -->
     <nav class="navbar">
+
         <div class="nav-left">
-            <a href="Week4.html">HOME</a>
-            <a href="About.html">ABOUT US</a>
-            <a href="facilities.html">FACILITIES</a>
-            <a href="gradelevel.html">GRADE LEVEL</a>
-            <a href="contact.html">CONTACT US</a>
+            <a href="#home" class="nav-link active" data-page="home">HOME</a>
+            <a href="#about" class="nav-link" data-page="about">ABOUT US</a>
+            <a href="#facilities" class="nav-link" data-page="facilities">FACILITIES</a>
+            <a href="#gradelevel" class="nav-link" data-page="gradelevel">GRADE LEVEL</a>
+            <a href="#contact" class="nav-link" data-page="contact">CONTACT US</a>
         </div>
 
         <div class="nav-right">
 
-            <!-- SEARCH BAR -->
-            <form class="nav-search" id="noticeSearchForm" role="search">
+            <!-- SEARCH -->
+            <form class="nav-search" id="noticeSearchForm">
                 <span class="search-icon">⌕</span>
 
                 <input
                     type="search"
                     id="searchInput"
                     placeholder="Search anything..."
-                    aria-label="Search website content"
+                    aria-label="Search website"
                     autocomplete="off"
                 >
 
-                <button
-                    type="button"
-                    id="clearSearch"
-                    class="clear-search"
-                    aria-label="Clear search"
-                    title="Clear search"
-                >×</button>
+                <button type="button" id="clearSearch"
+                        class="clear-search">×</button>
 
-                <button
-                    type="submit"
-                    class="search-submit"
-                    aria-label="Search"
-                >Search</button>
+                <button type="submit" class="search-submit">
+                    Search
+                </button>
             </form>
 
-            <a href="#" onclick="showForm('login'); return false;">LOG IN</a>
-            <a href="#" onclick="showForm('register'); return false;">REGISTRATION</a>
+            <a href="#" id="loginLink">LOG IN</a>
+            <a href="#" id="registerLink">REGISTRATION</a>
 
             <!-- THEME TOGGLE -->
-            <button
-                type="button"
-                id="themeToggle"
-                class="theme-toggle"
-                aria-label="Switch to dark mode"
-                title="Switch theme"
-            >☀️</button>
+            <button type="button" id="themeToggle"
+                    class="theme-toggle"
+                    aria-label="Switch to dark mode">☀️</button>
+
         </div>
     </nav>
 
-    <!-- SEARCH RESULTS MESSAGE -->
-    <div
-        id="searchResultsMessage"
-        class="search-results-message"
-        role="status"
-        aria-live="polite"
-        hidden
-    ></div>
+    <!-- SEARCH RESULTS -->
+    <div id="searchResultsMessage"
+         class="search-results-message"
+         role="status"
+         aria-live="polite"
+         hidden></div>
 
-    <!-- LOGIN AND REGISTRATION MODAL -->
+
+    <!-- ===================================
+         LOGIN AND REGISTRATION MODAL
+    ==================================== -->
+
     <div class="auth-overlay" id="authOverlay">
         <div class="auth-box">
 
-            <button class="close-btn" onclick="closeForm()">&times;</button>
+            <button class="close-btn" id="closeAuth">&times;</button>
 
             <!-- LOGIN -->
             <div id="loginForm">
@@ -116,6 +109,7 @@
                 <p>Welcome back to Anduyan National High School!</p>
 
                 <form id="loginFormSubmit">
+
                     <label>Email Address</label>
                     <input type="email" placeholder="Enter your email" required>
 
@@ -123,13 +117,12 @@
                     <input type="password" placeholder="Enter your password" required>
 
                     <button type="submit" class="auth-btn">LOG IN</button>
+
                 </form>
 
                 <p class="switch-text">
                     Don't have an account?
-                    <a href="#" onclick="showForm('register'); return false;">
-                        Register here
-                    </a>
+                    <a href="#" id="switchToRegister">Register here</a>
                 </p>
             </div>
 
@@ -139,6 +132,7 @@
                 <p>Create your account to get started.</p>
 
                 <form id="registerFormSubmit">
+
                     <label>Full Name</label>
                     <input type="text" placeholder="Enter your full name" required>
 
@@ -154,231 +148,514 @@
                            placeholder="Confirm password" required>
 
                     <button type="submit" class="auth-btn">REGISTER</button>
+
                 </form>
 
                 <p class="switch-text">
                     Already have an account?
-                    <a href="#" onclick="showForm('login'); return false;">
-                        Log in here
-                    </a>
+                    <a href="#" id="switchToLogin">Log in here</a>
                 </p>
             </div>
 
         </div>
     </div>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
 
-        <!-- LEFT SIDE -->
-        <div class="left-content">
+    <!-- ===================================
+         PAGE 1: HOME
+    ==================================== -->
 
-            <!-- SCHOOL BANNER -->
-            <section class="hero">
-                <img src="anhs.jpg" alt="Anduyan National High School">
-                <div class="hero-overlay"></div>
-            </section>
+    <main id="page-home" class="page-content active-page">
 
-            <!-- LATEST NOTICES -->
-            <section class="notices-section" id="notices">
+        <div class="main-content">
 
-                <h2>Latest Notices</h2>
-                <p class="subtitle">
-                    Stay updated with school announcements
-                </p>
+            <div class="left-content">
 
-                <div class="notice-container">
+                <!-- SCHOOL BANNER -->
+                <section class="hero">
+                    <img src="anhs.jpg" alt="Anduyan National High School">
+                    <div class="hero-overlay"></div>
+                </section>
 
-                    <article class="notice">
-                        <h3>Library Hours Extended</h3>
-                        <p>
-                            The library stays open until 9 PM during
-                            midterm week.
-                        </p>
-                    </article>
+                <!-- LATEST NOTICES -->
+                <section class="notices-section" id="notices">
 
-                    <article class="notice">
-                        <h3>Upcoming School Activities</h3>
-                        <p>
-                            Students are encouraged to participate
-                            in school activities.
-                        </p>
-                    </article>
+                    <h2>Latest Notices</h2>
 
-                    <article class="notice">
-                        <h3>Enrollment Announcement</h3>
-                        <p>Monday - Thursday | 8:00 AM - 4:00 PM</p>
-                        <p>Don't forget to bring the required documents.</p>
-                    </article>
+                    <p class="subtitle">
+                        Stay updated with school announcements
+                    </p>
 
-                </div>
-            </section>
-        </div>
+                    <div class="notice-container">
 
-        <!-- RIGHT SIDE -->
-        <aside class="sidebar">
+                        <article class="notice">
+                            <h3>Library Hours Extended</h3>
+                            <p>
+                                The library stays open until 9 PM during
+                                midterm week.
+                            </p>
+                        </article>
 
-            <!-- POST A NOTICE -->
-            <section class="post-notice-card" id="submit">
+                        <article class="notice">
+                            <h3>Upcoming School Activities</h3>
+                            <p>
+                                Students are encouraged to participate
+                                in school activities.
+                            </p>
+                        </article>
 
-                <h2>POST A NOTICE</h2>
-                <p class="subtitle">
-                    Share an announcement with the school community
-                </p>
+                        <article class="notice">
+                            <h3>Enrollment Announcement</h3>
+                            <p>Monday - Thursday | 8:00 AM - 4:00 PM</p>
+                            <p>Don't forget to bring the required documents.</p>
+                        </article>
 
-                <form id="postNoticeForm">
-
-                    <div class="form-group">
-                        <label for="title">Title</label>
-                        <input type="text" id="title" name="title"
-                               placeholder="Enter notice title"
-                               maxlength="100" required>
                     </div>
+                </section>
 
-                    <div class="form-group">
-                        <label for="category">Category</label>
-                        <select id="category" name="category">
-                            <option value="Academic">Academic</option>
-                            <option value="Event">Event</option>
-                            <option value="General">General</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="date">Date</label>
-                        <input type="date" id="date" name="date">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message"
-                                  rows="4"
-                                  placeholder="Write your notice here..."
-                                  required></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Your Email</label>
-                        <input type="email" id="email" name="email"
-                               placeholder="Enter your email" required>
-                    </div>
-
-                    <button type="submit">POST NOTICE</button>
-
-                </form>
-            </section>
-        </aside>
-    </main>
-
-    <!-- BOTTOM SECTION -->
-    <section class="bottom-section">
-
-        <!-- MISSION AND VISION -->
-        <div class="bottom-card priority">
-
-            <h3>MISSION AND VISION</h3>
-
-            <div class="vision">
-                <h5>DepEd Vision</h5>
-
-                <p>
-                    We dream of Filipinos who passionately love their country
-                    and whose values and competencies enable them to realize
-                    their full potential and contribute meaningfully to
-                    building the nation.
-                </p>
-
-                <p>
-                    As a learner-centered public institution, the Department
-                    of Education continuously improves itself to better
-                    serve its stakeholders.
-                </p>
             </div>
 
-            <div class="mission">
-                <h5>DepEd Mission</h5>
+            <!-- POST A NOTICE -->
+            <aside class="sidebar">
+
+                <section class="post-notice-card">
+
+                    <h2>POST A NOTICE</h2>
+
+                    <p class="subtitle">
+                        Share an announcement with the school community
+                    </p>
+
+                    <form id="postNoticeForm">
+
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" maxlength="100"
+                                   placeholder="Enter notice title" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category">
+                                <option value="Academic">Academic</option>
+                                <option value="Event">Event</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4"
+                                      placeholder="Write your notice here..."
+                                      required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email"
+                                   placeholder="Enter your email" required>
+                        </div>
+
+                        <button type="submit">POST NOTICE</button>
+
+                    </form>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+
+        <!-- MISSION AND VISION / HIGHLIGHTS -->
+        <section class="bottom-section">
+
+            <div class="bottom-card priority">
+
+                <h3>MISSION AND VISION</h3>
+
+                <div class="vision">
+                    <h5>DepEd Vision</h5>
+
+                    <p>
+                        We dream of Filipinos who passionately love their country
+                        and whose values and competencies enable them to realize
+                        their full potential and contribute meaningfully to
+                        building the nation.
+                    </p>
+
+                    <p>
+                        As a learner-centered public institution, the Department
+                        of Education continuously improves itself to better
+                        serve its stakeholders.
+                    </p>
+                </div>
+
+                <div class="mission">
+                    <h5>DepEd Mission</h5>
+
+                    <p>
+                        To protect and promote the right of every Filipino to
+                        quality, equitable, culture-based, and complete basic
+                        education where:
+                    </p>
+
+                    <ul>
+                        <li>Students learn in a child-friendly, gender-sensitive,
+                            safe, and motivating environment.</li>
+
+                        <li>Teachers facilitate learning and constantly nurture
+                            every learner.</li>
+
+                        <li>Administrators and staff ensure an enabling and
+                            supportive environment for effective learning.</li>
+
+                        <li>Family, community, and other stakeholders are actively
+                            engaged and share responsibility for developing
+                            lifelong learners.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="bottom-card highlights">
+
+                <h3>SCHOOL HIGHLIGHTS</h3>
+
+                <div class="highlight-images">
+
+                    <div>
+                        <img src="SPORTS.jpg" alt="School Sports">
+                        <p>School Sports Competition</p>
+                    </div>
+
+                    <div>
+                        <img src="EVENT.jpg" alt="Academic Activities">
+                        <p>Academic Activities</p>
+                    </div>
+
+                    <div>
+                        <img src="ACTIVITY.jpg" alt="School Events">
+                        <p>School Events</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANNOUNCEMENT -->
+        <section class="announcement-details">
+
+            <h2>National Safety Week 2026</h2>
+
+            <p>
+                A safe school is more than a place of learning—a community built
+                on awareness, preparedness, inclusivity, and care. Anduyan
+                National High School officially marked the opening of National
+                School Safety Week 2026, bringing together learners, teachers,
+                and school personnel in reaffirming their shared commitment
+                to fostering a safe, inclusive, and nurturing learning environment.
+            </p>
+
+            <p>
+                One of the highlights of the activity was the Recitation of the
+                "Panata para sa Ligtas, Inklusibo, at Maalagang Paaralan," a
+                meaningful pledge that strengthens our collective responsibility
+                to protect every learner, respect every individual, and cultivate
+                a culture of safety, compassion, and accountability within our
+                school community.
+            </p>
+
+            <p>
+                As we observe National Safety Week, may we remember that safety
+                is not merely a promise we make, but a responsibility we live
+                every day.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===================================
+         PAGE 2: ABOUT US
+    ==================================== -->
+
+    <main id="page-about" class="page-content">
+
+        <div class="about-content">
+
+            <section class="about-banner">
+                <h2>ABOUT OUR SCHOOL</h2>
+                <p>Getting to know Anduyan National High School</p>
+            </section>
+
+            <section class="about-section">
+                <h2>Who We Are</h2>
 
                 <p>
-                    To protect and promote the right of every Filipino to
-                    quality, equitable, culture-based, and complete basic
-                    education where:
+                    Anduyan National High School is a public secondary school
+                    located in Anduyan, Tubao, La Union. The school is committed
+                    to providing quality education and meaningful learning
+                    experiences to its students.
+                </p>
+
+                <p>
+                    Established in 1980, the school continues to support the
+                    academic, personal, and social development of learners.
+                    It aims to help students become responsible, productive,
+                    and active members of the community.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>School ID:</h2>
+
+                <p>
+                    300093
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Recent Updates & Activities:</h2>
+
+                <p>
+                    TActive in campus journalism—earning honors at the Division Schools
+                     Press Conference (DSPC)—as well as student government initiatives
+                    and alumni/community support drives. You can check recent announcements
+                     on the Anduyan National High School Facebook page or Anduyan NHS SSLG.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Our School Motto</h2>
+
+                <p class="school-motto">
+                    "Cradle of Wisdom and Excellence"
+                </p>
+
+                <p>
+                    This motto reflects the school's commitment to learning,
+                    character development, and excellence in education.
+                </p>
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ===================================
+         PAGE 3: FACILITIES
+    ==================================== -->
+
+    <main id="page-facilities" class="page-content">
+
+        <div class="about-content">
+
+            <section class="about-banner">
+                <h2>SCHOOL FACILITIES</h2>
+                <p>Spaces that support teaching, learning, and student development</p>
+            </section>
+
+            <section class="about-section">
+                <h2>Our Learning Environment</h2>
+                <p>
+                    Anduyan National High School aims to provide a safe,
+                    organized, and supportive environment where students can
+                    participate in different learning activities.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Classrooms</h2>
+                <p>
+                    Classrooms serve as the primary learning spaces where
+                    teachers conduct lessons, discussions, and classroom
+                    activities.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Library and Reading Area</h2>
+                <p>
+                    A library or reading area can support students in reading,
+                    research, and independent learning. Update this section
+                    based on the school's actual available facilities.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Computer and Learning Resources</h2>
+                <p>
+                    Available technology and learning resources may help
+                    students develop digital skills and access educational
+                    materials. Include only resources confirmed to be available
+                    at the school.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>School Grounds and Activity Areas</h2>
+                <p>
+                    School grounds and activity areas may provide spaces for
+                    physical education, school programs, and other student
+                    activities.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Other School Facilities</h2>
+                <p>
+                    Add other facilities here, such as the school office,
+                    comfort rooms, canteen, covered court, or laboratory,
+                    only if they are available on campus.
+                </p>
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ===================================
+         PAGE 4: GRADE LEVELS
+    ==================================== -->
+
+    <main id="page-gradelevel" class="page-content">
+
+        <div class="about-content">
+
+            <section class="about-banner">
+                <h2>GRADE LEVELS</h2>
+                <p>Learning opportunities for every student</p>
+            </section>
+
+            <section class="about-section">
+                <h2>Junior High School</h2>
+                <p>
+                    The Junior High School program covers Grades 7 to 10.
+                    It helps learners build foundational knowledge, develop
+                    important skills, and prepare for the next level of
+                    secondary education.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Grade 7</h2>
+                <p>
+                    Students develop basic academic skills and adjust to the
+                    learning experiences of junior high school.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Grade 8</h2>
+                <p>
+                    Students continue strengthening their knowledge and
+                    skills through different learning areas and activities.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Grade 9</h2>
+                <p>
+                    Students deepen their understanding of different subjects
+                    and develop skills that prepare them for higher-level
+                    learning.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Grade 10</h2>
+                <p>
+                    Students complete the Junior High School level and prepare
+                    for their transition to Senior High School.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Senior High School</h2>
+                <p>
+                    The Senior High School program covers Grades 11 and 12.
+                    It helps learners prepare for higher education, employment,
+                    entrepreneurship, and other future opportunities.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Available Academic Strands</h2>
+                <p>
+                    Verify the actual strands offered by the school before
+                    publishing this information.
                 </p>
 
                 <ul>
-                    <li>
-                        Students learn in a child-friendly, gender-sensitive,
-                        safe, and motivating environment.
-                    </li>
-                    <li>
-                        Teachers facilitate learning and constantly nurture
-                        every learner.
-                    </li>
-                    <li>
-                        Administrators and staff ensure an enabling and
-                        supportive environment for effective learning.
-                    </li>
-                    <li>
-                        Family, community, and other stakeholders are actively
-                        engaged and share responsibility for developing
-                        lifelong learners.
-                    </li>
+                    <li><strong>GAS</strong> – General Academic Strand</li>
+                    <li><strong>HUMSS</strong> – Humanities and Social Sciences</li>
                 </ul>
-            </div>
+            </section>
+
         </div>
 
-        <!-- SCHOOL HIGHLIGHTS -->
-        <div class="bottom-card highlights">
+    </main>
 
-            <h3>SCHOOL HIGHLIGHTS</h3>
 
-            <div class="highlight-images">
+    <!-- ===================================
+         PAGE 5: CONTACT US
+    ==================================== -->
 
-                <div>
-                    <img src="SPORTS.jpg" alt="School Sports">
-                    <p>School Sports Competition</p>
-                </div>
+    <main id="page-contact" class="page-content">
 
-                <div>
-                    <img src="EVENT.jpg" alt="Academic Activities">
-                    <p>Academic Activities</p>
-                </div>
+        <div class="about-content">
 
-                <div>
-                    <img src="ACTIVITY.jpg" alt="School Events">
-                    <p>School Events</p>
-                </div>
+            <section class="about-banner">
+                <h2>CONTACT US</h2>
+                <p>Get in touch with Anduyan National High School</p>
+            </section>
 
-            </div>
+            <section class="about-section">
+                <h2>School Address</h2>
+                <p>Anduyan, Tubao, La Union</p>
+            </section>
+
+            <section class="about-section">
+                <h2>Email Address</h2>
+                <p>anduyannhs@dmmmsu.edu.ph</p>
+            </section>
+
+            <section class="about-section">
+                <h2>Office Hours</h2>
+                <p>Monday to Friday | 7:00 AM - 4:00 PM</p>
+            </section>
+
+            <section class="about-section">
+                <h2>Send Us a Message</h2>
+
+                <p>
+                    For school-related inquiries and concerns, you may contact
+                    the school through its official email address.
+                </p>
+
+                <a href="mailto:anduyannhs@dmmmsu.edu.ph">
+                    Email Anduyan National High School
+                </a>
+            </section>
+
         </div>
-    </section>
 
-    <!-- ANNOUNCEMENT DETAILS -->
-    <section class="announcement-details">
+    </main>
 
-        <h2>National Safety Week 2026</h2>
 
-        <p>
-            A safe school is more than a place of learning—a community built
-            on awareness, preparedness, inclusivity, and care. Anduyan
-            National High School officially marked the opening of National
-            School Safety Week 2026, bringing together learners, teachers,
-            and school personnel in reaffirming their shared commitment
-            to fostering a safe, inclusive, and nurturing learning environment.
-
-            One of the highlights of the activity was the Recitation of the
-            "Panata para sa Ligtas, Inklusibo, at Maalagang Paaralan," a
-            meaningful pledge that strengthens our collective responsibility
-            to protect every learner, respect every individual, and cultivate
-            a culture of safety, compassion, and accountability within our
-            school community.
-
-            As we observe National Safety Week, may we remember that safety
-            is not merely a promise we make, but a responsibility we live
-            every day.
-        </p>
-    </section>
-
-    <!-- FOOTER -->
+    <!-- FOOTER - SAME ON ALL PAGES -->
     <footer class="footer">
 
         <div class="footer-school">

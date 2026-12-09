@@ -1,146 +1,379 @@
 
-// ========================================
-// SPLASH SCREEN
-// ========================================
+/* ========================================
+   ANDUYAN NATIONAL HIGH SCHOOL
+   MAIN JAVASCRIPT
+======================================== */
+
+
+/* ========================================
+   1. SPLASH SCREEN
+======================================== */
 
 const splashScreen = document.getElementById("splashScreen");
 const skipSplash = document.getElementById("skipSplash");
 
 function hideSplash() {
-    if (!splashScreen || splashScreen.classList.contains("is-hidden")) {
-        return;
-    }
+    if (!splashScreen) return;
 
     splashScreen.classList.add("is-hidden");
-
-    window.setTimeout(() => {
-        splashScreen.setAttribute("aria-hidden", "true");
-    }, 700);
+    splashScreen.setAttribute("aria-hidden", "true");
 }
 
 if (skipSplash) {
     skipSplash.addEventListener("click", hideSplash);
 }
 
-window.addEventListener("load", () => {
-    window.setTimeout(hideSplash, 2600);
+if (splashScreen) {
+    window.addEventListener("load", () => {
+        setTimeout(hideSplash, 2600);
+    });
+}
+
+
+/* ========================================
+   2. PAGE NAVIGATION
+======================================== */
+
+const navLinks = document.querySelectorAll(".nav-link");
+
+const pages = document.querySelectorAll(".page-content");
+
+function showPage(pageName, updateAddress = true) {
+
+    const selectedPage = document.getElementById("page-" + pageName);
+
+    if (!selectedPage) return;
+
+    // Hide all pages
+    pages.forEach(page => {
+        page.classList.remove("active-page");
+    });
+
+    // Show selected page
+    selectedPage.classList.add("active-page");
+
+    // Update active navigation
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.dataset.page === pageName) {
+            link.classList.add("active");
+        }
+
+    });
+
+    // Update URL hash
+    if (updateAddress) {
+        history.pushState(null, "", "#" + pageName);
+    }
+
+    // Clear previous search highlights
+    clearSearchHighlights();
+
+    // Hide old search results
+    const searchResultsMessage =
+        document.getElementById("searchResultsMessage");
+
+    if (searchResultsMessage) {
+        searchResultsMessage.hidden = true;
+        searchResultsMessage.textContent = "";
+    }
+
+    // Scroll to top
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// Navigation click events
+navLinks.forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        const pageName = link.dataset.page;
+
+        showPage(pageName);
+
+    });
+
 });
 
 
-// ========================================
-// LOGIN AND REGISTRATION MODAL
-// ========================================
+// Load page based on URL hash
+function loadPageFromHash() {
 
-function showForm(type) {
-    const overlay = document.getElementById("authOverlay");
-    const login = document.getElementById("loginForm");
-    const register = document.getElementById("registerForm");
+    const pageName = location.hash.replace("#", "") || "home";
 
-    if (!overlay || !login || !register) return;
+    const validPages = [
+        "home",
+        "about",
+        "facilities",
+        "gradelevel",
+        "contact"
+    ];
 
-    overlay.style.display = "flex";
-
-    if (type === "login") {
-        login.style.display = "block";
-        register.style.display = "none";
-    } else if (type === "register") {
-        login.style.display = "none";
-        register.style.display = "block";
-    }
+    showPage(
+        validPages.includes(pageName) ? pageName : "home",
+        false
+    );
 }
 
-function closeForm() {
-    const overlay = document.getElementById("authOverlay");
+window.addEventListener("DOMContentLoaded", loadPageFromHash);
 
-    if (overlay) {
-        overlay.style.display = "none";
-    }
-}
+window.addEventListener("popstate", loadPageFromHash);
+window.addEventListener("hashchange", loadPageFromHash);
+
+
+/* ========================================
+   3. LOGIN AND REGISTRATION
+======================================== */
 
 const authOverlay = document.getElementById("authOverlay");
 
-if (authOverlay) {
-    authOverlay.addEventListener("click", function(event) {
-        if (event.target === this) {
-            closeForm();
-        }
+const loginFormSection = document.getElementById("loginForm");
+
+const registerFormSection = document.getElementById("registerForm");
+
+const loginLink = document.getElementById("loginLink");
+
+const registerLink = document.getElementById("registerLink");
+
+const closeAuth = document.getElementById("closeAuth");
+
+const switchToRegister = document.getElementById("switchToRegister");
+
+const switchToLogin = document.getElementById("switchToLogin");
+
+
+function showForm(type) {
+
+    if (!authOverlay) return;
+
+    authOverlay.style.display = "flex";
+
+    loginFormSection.style.display =
+        type === "login" ? "block" : "none";
+
+    registerFormSection.style.display =
+        type === "register" ? "block" : "none";
+
+}
+
+
+function closeForm() {
+
+    if (authOverlay) {
+        authOverlay.style.display = "none";
+    }
+
+}
+
+
+if (loginLink) {
+    loginLink.addEventListener("click", event => {
+        event.preventDefault();
+        showForm("login");
     });
 }
 
-document.addEventListener("keydown", function(event) {
+if (registerLink) {
+    registerLink.addEventListener("click", event => {
+        event.preventDefault();
+        showForm("register");
+    });
+}
+
+if (closeAuth) {
+    closeAuth.addEventListener("click", closeForm);
+}
+
+if (switchToRegister) {
+    switchToRegister.addEventListener("click", event => {
+        event.preventDefault();
+        showForm("register");
+    });
+}
+
+if (switchToLogin) {
+    switchToLogin.addEventListener("click", event => {
+        event.preventDefault();
+        showForm("login");
+    });
+}
+
+
+// Close modal when clicking outside
+if (authOverlay) {
+
+    authOverlay.addEventListener("click", event => {
+
+        if (event.target === authOverlay) {
+            closeForm();
+        }
+
+    });
+
+}
+
+
+// Close modal using Escape
+document.addEventListener("keydown", event => {
+
     if (event.key === "Escape") {
         closeForm();
     }
+
 });
 
 
-// ========================================
-// POST A NOTICE - INPUT ONLY
-// TEMPORARILY DISABLED POSTING FUNCTION
-// ========================================
+/* ========================================
+   4. REGISTRATION PASSWORD VALIDATION
+======================================== */
 
-const postNoticeForm = document.getElementById("postNoticeForm");
+const registerForm = document.getElementById("registerFormSubmit");
 
-if (postNoticeForm) {
-    postNoticeForm.addEventListener("submit", function(event) {
+if (registerForm) {
+
+    registerForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const password =
+            document.getElementById("regPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+
+            alert("Passwords do not match!");
+
+            return;
+
+        }
+
+        alert(
+            "Registration form submitted! " +
+            "A database is needed to save your account."
+        );
+
+        registerForm.reset();
+
+        closeForm();
+
+    });
+
+}
+
+
+/* ========================================
+   5. LOGIN DEMONSTRATION
+======================================== */
+
+const loginForm = document.getElementById("loginFormSubmit");
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", event => {
+
         event.preventDefault();
 
         alert(
-            "Notice submission is temporarily disabled. " +
-            "Your notice has not been posted."
+            "Login demonstration only. " +
+            "Connect a secure authentication system " +
+            "to enable real login."
         );
 
-        // No announcement will be added to Latest Notices.
-        // The entered information will remain in the form.
+        loginForm.reset();
+
+        closeForm();
+
     });
+
 }
 
-
-// ========================================
-// LIGHT AND DARK MODE
-// ========================================
+/* ========================================
+   7. LIGHT AND DARK MODE
+======================================== */
 
 const themeToggle = document.getElementById("themeToggle");
 
-if (themeToggle) {
-    themeToggle.addEventListener("click", function() {
-        document.body.classList.toggle("dark-mode");
 
-        const isDarkMode =
-            document.body.classList.contains("dark-mode");
+// Restore saved theme
+try {
 
-        if (isDarkMode) {
-            themeToggle.textContent = "🌙";
+    if (localStorage.getItem("anhs-theme") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
 
-            themeToggle.setAttribute(
-                "aria-label",
-                "Switch to light mode"
-            );
+} catch (error) {
 
-            themeToggle.setAttribute(
-                "title",
-                "Switch to light mode"
-            );
-        } else {
-            themeToggle.textContent = "☀️";
+    console.warn("Theme preference could not be restored.");
 
-            themeToggle.setAttribute(
-                "aria-label",
-                "Switch to dark mode"
-            );
-
-            themeToggle.setAttribute(
-                "title",
-                "Switch to dark mode"
-            );
-        }
-    });
 }
 
 
-// ========================================
-// FULL WEBSITE SEARCH
-// ========================================
+function updateThemeButton() {
+
+    if (!themeToggle) return;
+
+    const dark =
+        document.body.classList.contains("dark-mode");
+
+    themeToggle.textContent = dark ? "🌙" : "☀️";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    themeToggle.title =
+        dark ? "Switch to light mode" : "Switch to dark mode";
+
+}
+
+
+updateThemeButton();
+
+
+if (themeToggle) {
+
+    themeToggle.addEventListener("click", () => {
+
+        document.body.classList.toggle("dark-mode");
+
+        const dark =
+            document.body.classList.contains("dark-mode");
+
+        try {
+
+            localStorage.setItem(
+                "anhs-theme",
+                dark ? "dark" : "light"
+            );
+
+        } catch (error) {
+
+            console.warn("Theme preference could not be saved.");
+
+        }
+
+        updateThemeButton();
+
+    });
+
+}
+
+
+/* ========================================
+   8. WEBSITE SEARCH
+   SEARCH ALL FIVE SECTIONS
+======================================== */
 
 const noticeSearchForm =
     document.getElementById("noticeSearchForm");
@@ -154,119 +387,94 @@ const clearSearchButton =
 const searchResultsMessage =
     document.getElementById("searchResultsMessage");
 
-let searchMatches = [];
+
+const searchablePages = {
+
+    home: "Home",
+
+    about: "About Us",
+
+    facilities: "Facilities",
+
+    gradelevel: "Grade Levels",
+
+    contact: "Contact Us"
+
+};
 
 
-// CONTENT AREAS TO SEARCH
-
-const searchableSelectors = [
-    ".topbar",
-    ".header",
-    ".hero",
-    ".notices-section",
-    ".post-notice-card",
-    ".bottom-section",
-    ".announcement-details",
-    ".footer",
-
-    // ABOUT US PAGE CONTENT
-    "main .about-content",
-    "main .about-section",
-    "main .about-us",
-    "main .about-card",
-    "main .school-history",
-    "main .school-profile",
-    "main .school-information",
-    "main .mission-vision",
-
-    // FACILITIES PAGE CONTENT
-    "main .facilities-section",
-    "main .facility-card",
-
-    // GRADE LEVEL PAGE CONTENT
-    "main .grade-level-section",
-    "main .grade-card",
-
-    // CONTACT PAGE CONTENT
-    "main .contact-section",
-    "main .contact-card"
-];
+let searchTimer;
 
 
-// GET SEARCHABLE ELEMENTS
-
-function getSearchableElements() {
-    const elements = new Set();
-
-    searchableSelectors.forEach(selector => {
-        document.querySelectorAll(selector).forEach(element => {
-            if (
-                !element.closest(".auth-overlay") &&
-                !element.closest(".nav-search") &&
-                !element.closest(".search-results-message")
-            ) {
-                elements.add(element);
-            }
-        });
-    });
-
-    // Include existing notices.
-    document.querySelectorAll(".notice").forEach(element => {
-        elements.add(element);
-    });
-
-    return Array.from(elements);
-}
-
-
-// REMOVE OLD WORD HIGHLIGHTS
+/* ========================================
+   CLEAR SEARCH HIGHLIGHTS
+======================================== */
 
 function clearWordHighlights() {
-    document.querySelectorAll("mark.search-word-highlight").forEach(mark => {
-        const parent = mark.parentNode;
 
-        if (parent) {
-            mark.replaceWith(document.createTextNode(mark.textContent));
-            parent.normalize();
-        }
-    });
+    document.querySelectorAll("mark.search-word-highlight")
+        .forEach(mark => {
+
+            const parent = mark.parentNode;
+
+            if (parent) {
+
+                mark.replaceWith(
+                    document.createTextNode(mark.textContent)
+                );
+
+                parent.normalize();
+
+            }
+
+        });
+
 }
 
-
-// REMOVE SECTION OUTLINES
 
 function clearSectionHighlights() {
-    document.querySelectorAll(".search-highlight").forEach(element => {
-        element.classList.remove("search-highlight");
-    });
+
+    document.querySelectorAll(".search-highlight")
+        .forEach(element => {
+
+            element.classList.remove("search-highlight");
+
+        });
+
 }
 
-
-// CLEAR ALL SEARCH HIGHLIGHTS
 
 function clearSearchHighlights() {
+
     clearWordHighlights();
+
     clearSectionHighlights();
+
 }
 
 
-// HIGHLIGHT MATCHING WORDS
+/* ========================================
+   HIGHLIGHT MATCHING WORDS
+======================================== */
 
 function highlightWords(root, keyword) {
+
     if (!root || !keyword) return;
 
-    const escapedKeyword = keyword.replace(
+    const escaped = keyword.replace(
         /[.*+?^${}()|[\]\\]/g,
         "\\$&"
     );
 
-    const regex = new RegExp(escapedKeyword, "gi");
+    const regex = new RegExp(escaped, "gi");
 
     const walker = document.createTreeWalker(
         root,
         NodeFilter.SHOW_TEXT,
         {
+
             acceptNode(node) {
+
                 const parent = node.parentElement;
 
                 if (!parent || !node.nodeValue.trim()) {
@@ -275,235 +483,303 @@ function highlightWords(root, keyword) {
 
                 if (
                     parent.closest(
-                        "script, style, input, textarea, select, button, mark, .nav-search, .search-results-message, .auth-overlay"
+                        "script, style, input, textarea, select, button, mark"
                     )
                 ) {
+
                     return NodeFilter.FILTER_REJECT;
+
                 }
 
                 return NodeFilter.FILTER_ACCEPT;
+
             }
+
         }
     );
 
-    const textNodes = [];
+
+    const nodes = [];
 
     while (walker.nextNode()) {
-        textNodes.push(walker.currentNode);
+
+        nodes.push(walker.currentNode);
+
     }
 
-    textNodes.forEach(textNode => {
-        const text = textNode.nodeValue;
+
+    nodes.forEach(node => {
+
+        const text = node.nodeValue;
+
         const matches = [...text.matchAll(regex)];
 
         if (!matches.length) return;
 
+
         const fragment = document.createDocumentFragment();
+
         let lastIndex = 0;
 
-        matches.forEach(match => {
-            const matchIndex = match.index;
-            const matchedText = match[0];
 
-            if (matchIndex > lastIndex) {
-                fragment.appendChild(
-                    document.createTextNode(
-                        text.slice(lastIndex, matchIndex)
-                    )
-                );
-            }
+        matches.forEach(match => {
+
+            const index = match.index;
+
+            fragment.appendChild(
+                document.createTextNode(
+                    text.slice(lastIndex, index)
+                )
+            );
+
 
             const mark = document.createElement("mark");
 
             mark.className = "search-word-highlight";
-            mark.textContent = matchedText;
+
+            mark.textContent = match[0];
 
             fragment.appendChild(mark);
 
-            lastIndex = matchIndex + matchedText.length;
+
+            lastIndex = index + match[0].length;
+
         });
 
-        if (lastIndex < text.length) {
-            fragment.appendChild(
-                document.createTextNode(text.slice(lastIndex))
-            );
-        }
 
-        textNode.replaceWith(fragment);
-    });
-}
-
-
-// SHOW SEARCH MESSAGE
-
-function showSearchMessage(message, isError = false) {
-    if (!searchResultsMessage) return;
-
-    searchResultsMessage.hidden = false;
-    searchResultsMessage.textContent = message;
-
-    searchResultsMessage.classList.toggle(
-        "search-no-results",
-        isError
-    );
-}
-
-
-// RESET SEARCH
-
-function resetWebsiteSearch() {
-    clearSearchHighlights();
-
-    searchMatches = [];
-
-    if (searchResultsMessage) {
-        searchResultsMessage.hidden = true;
-        searchResultsMessage.textContent = "";
-
-        searchResultsMessage.classList.remove(
-            "search-no-results"
+        fragment.appendChild(
+            document.createTextNode(
+                text.slice(lastIndex)
+            )
         );
-    }
 
-    if (clearSearchButton) {
-        clearSearchButton.classList.remove("visible");
-    }
+
+        node.replaceWith(fragment);
+
+    });
+
 }
 
 
-// SEARCH WEBSITE CONTENT
+/* ========================================
+   SEARCH ALL WEBSITE PAGES
+======================================== */
 
 function searchWholeWebsite() {
+
     if (!searchInput) return;
 
     const keyword = searchInput.value.trim();
 
     clearSearchHighlights();
-    searchMatches = [];
+
 
     if (clearSearchButton) {
+
         clearSearchButton.classList.toggle(
             "visible",
             keyword.length > 0
         );
+
     }
+
 
     if (!keyword) {
-        resetWebsiteSearch();
+
+        searchResultsMessage.hidden = true;
+
+        searchResultsMessage.textContent = "";
+
         return;
+
     }
 
-    const searchableElements = getSearchableElements();
-    const matchedElements = new Set();
 
-    // Find matching sections without counting nested sections twice.
+    const lowerKeyword = keyword.toLowerCase();
 
-    searchableElements.forEach(element => {
-        const text = element.textContent || "";
+    let results = [];
 
-        if (text.toLowerCase().includes(keyword.toLowerCase())) {
+    let firstMatchingPage = null;
 
-            const hasMatchedParent = [...matchedElements].some(parent =>
-                parent.contains(element)
-            );
 
-            if (!hasMatchedParent) {
+    // Search all five pages
+    Object.keys(searchablePages).forEach(pageName => {
 
-                [...matchedElements].forEach(existing => {
-                    if (element.contains(existing)) {
-                        matchedElements.delete(existing);
-                    }
-                });
-
-                matchedElements.add(element);
-            }
-        }
-    });
-
-    searchMatches = [...matchedElements];
-
-    if (searchMatches.length === 0) {
-        showSearchMessage(
-            'No results found for "' +
-            keyword +
-            '". Please try another keyword.',
-            true
+        const page = document.getElementById(
+            "page-" + pageName
         );
 
+        if (!page) return;
+
+
+        const text = page.textContent.toLowerCase();
+
+        if (text.includes(lowerKeyword)) {
+
+            results.push({
+                name: searchablePages[pageName],
+                page: page,
+                pageName: pageName
+            });
+
+            if (!firstMatchingPage) {
+
+                firstMatchingPage = pageName;
+
+            }
+
+        }
+
+    });
+
+
+    // No results
+    if (results.length === 0) {
+
+        searchResultsMessage.hidden = false;
+
+        searchResultsMessage.classList.add("search-no-results");
+
+        searchResultsMessage.textContent =
+            'No results found for "' + keyword +
+            '". Try another keyword.';
+
         return;
+
     }
 
-    // Highlight matching sections and words.
 
-    searchMatches.forEach(element => {
-        element.classList.add("search-highlight");
+    // Display first matching page
+    showPage(firstMatchingPage, true);
 
-        highlightWords(element, keyword);
+
+    // Highlight matching sections
+    const activePage = document.getElementById(
+        "page-" + firstMatchingPage
+    );
+
+    highlightWords(activePage, keyword);
+
+
+    // Show search results
+    searchResultsMessage.hidden = false;
+
+    searchResultsMessage.classList.remove("search-no-results");
+
+    searchResultsMessage.textContent =
+        results.length +
+        ' matching page(s) found for "' +
+        keyword +
+        '": ' +
+        results.map(result => result.name).join(", ") +
+        ". The first matching page is displayed.";
+
+
+    // Scroll to matching page
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
 
-    showSearchMessage(
-        searchMatches.length +
-        ' matching section(s) found for "' +
-        keyword +
-        '". The matching words are highlighted.'
-    );
 }
 
 
-// SEARCH WHILE TYPING
+/* ========================================
+   SEARCH WHILE TYPING
+======================================== */
 
 if (searchInput) {
-    searchInput.addEventListener("input", function() {
-        searchWholeWebsite();
+
+    searchInput.addEventListener("input", () => {
+
+        clearTimeout(searchTimer);
+
+        searchTimer = setTimeout(() => {
+
+            if (searchInput.value.trim()) {
+
+                searchWholeWebsite();
+
+            } else {
+
+                resetWebsiteSearch();
+
+            }
+
+        }, 400);
+
     });
+
 }
 
 
-// SEARCH BUTTON
+/* ========================================
+   SEARCH BUTTON
+======================================== */
 
 if (noticeSearchForm) {
-    noticeSearchForm.addEventListener("submit", function(event) {
+
+    noticeSearchForm.addEventListener("submit", event => {
+
         event.preventDefault();
+
+        clearTimeout(searchTimer);
 
         searchWholeWebsite();
 
-        if (searchMatches.length > 0) {
-            searchMatches[0].scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-        } else if (searchInput && searchInput.value.trim()) {
-            searchInput.focus();
-        }
     });
+
 }
 
 
-// CLEAR SEARCH BUTTON
+/* ========================================
+   CLEAR SEARCH
+======================================== */
+
+function resetWebsiteSearch() {
+
+    clearSearchHighlights();
+
+    if (searchInput) {
+
+        searchInput.value = "";
+
+    }
+
+    if (searchResultsMessage) {
+
+        searchResultsMessage.hidden = true;
+
+        searchResultsMessage.textContent = "";
+
+        searchResultsMessage.classList.remove(
+            "search-no-results"
+        );
+
+    }
+
+    if (clearSearchButton) {
+
+        clearSearchButton.classList.remove("visible");
+
+    }
+
+}
+
 
 if (clearSearchButton) {
-    clearSearchButton.addEventListener("click", function() {
-        if (searchInput) {
-            searchInput.value = "";
-            searchInput.focus();
-        }
+
+    clearSearchButton.addEventListener("click", () => {
 
         resetWebsiteSearch();
+
+        searchInput.focus();
+
     });
+
 }
 
 
-// CLEAR SEARCH USING KEYBOARD
-
-if (searchInput) {
-    searchInput.addEventListener("search", function() {
-        if (!this.value.trim()) {
-            resetWebsiteSearch();
-        }
-    });
-}
-
-
-// ========================================
-// END OF JAVASCRIPT
-// ========================================
+/* ========================================
+   END OF APP.JS
+======================================== */
