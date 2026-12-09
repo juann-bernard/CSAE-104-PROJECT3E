@@ -1177,3 +1177,112 @@ body.dark-mode .search-results-message {
         padding: 15px;
     }
 }
+
+
+/* ========================================
+   ABOUT US PAGE
+======================================== */
+
+.about-content {
+    padding: 25px 3%;
+}
+
+.about-banner {
+    background: linear-gradient(135deg, #650b18, #8a1023);
+    color: #fffaf0;
+    padding: 65px 25px;
+    text-align: center;
+    border-radius: 10px;
+    border-bottom: 5px solid #e7b52e;
+    margin-bottom: 20px;
+}
+
+.about-banner h2 {
+    font-family: "Times New Roman", serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.about-banner p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.about-section {
+    background: #fffaf0;
+    padding: 25px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    border-left: 5px solid #e7b52e;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+}
+
+.about-section h2 {
+    color: #650b18;
+    font-family: "Times New Roman", serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    color: #444;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 12px;
+}
+
+.about-section ul {
+    padding-left: 25px;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.about-section li {
+    margin-bottom: 8px;
+}
+
+/* ABOUT US DARK MODE */
+body.dark-mode .about-section {
+    background: #252525;
+    border-color: #444;
+    border-left-color: #e7b52e;
+}
+
+body.dark-mode .about-section h2 {
+    color: #f2cf75;
+}
+
+body.dark-mode .about-section p,
+body.dark-mode .about-section ul {
+    color: #eee;
+}
+
+body.dark-mode .about-banner {
+    background: linear-gradient(135deg, #111, #252525);
+}
+
+/* ABOUT US RESPONSIVE */
+@media (max-width: 768px) {
+    .about-content {
+        padding: 15px;
+    }
+
+    .about-banner {
+        padding: 40px 18px;
+    }
+
+    .about-banner h2 {
+        font-size: 24px;
+    }
+
+    .about-section {
+        padding: 18px;
+    }
+
+    .about-section h2 {
+        font-size: 21px;
+    }
+}

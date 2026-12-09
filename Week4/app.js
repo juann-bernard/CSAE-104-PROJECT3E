@@ -75,7 +75,8 @@ document.addEventListener("keydown", function(event) {
 
 
 // ========================================
-// POST A NOTICE
+// POST A NOTICE - INPUT ONLY
+// TEMPORARILY DISABLED POSTING FUNCTION
 // ========================================
 
 const postNoticeForm = document.getElementById("postNoticeForm");
@@ -84,67 +85,13 @@ if (postNoticeForm) {
     postNoticeForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
-        const title = document.getElementById("title").value.trim();
-        const category = document.getElementById("category").value;
-        const date = document.getElementById("date").value;
-        const message = document.getElementById("message").value.trim();
-        const email = document.getElementById("email").value.trim();
-
-        if (!title || !message || !email) {
-            alert("Please complete all required fields.");
-            return;
-        }
-
-        const noticeContainer = document.querySelector(".notice-container");
-
-        if (!noticeContainer) {
-            alert("Latest Notices section was not found.");
-            return;
-        }
-
-        const newNotice = document.createElement("article");
-        newNotice.classList.add("notice");
-
-        const noticeTitle = document.createElement("h3");
-        noticeTitle.textContent = title;
-
-        const noticeCategory = document.createElement("p");
-        noticeCategory.textContent = "Category: " + category;
-
-        const noticeDate = document.createElement("p");
-        noticeDate.textContent = date
-            ? "Date: " + date
-            : "Date: Not specified";
-
-        const noticeMessage = document.createElement("p");
-        noticeMessage.textContent = message;
-
-        const noticeEmail = document.createElement("p");
-        noticeEmail.textContent = "Posted by: " + email;
-
-        newNotice.append(
-            noticeTitle,
-            noticeCategory,
-            noticeDate,
-            noticeMessage,
-            noticeEmail
+        alert(
+            "Notice submission is temporarily disabled. " +
+            "Your notice has not been posted."
         );
 
-        noticeContainer.prepend(newNotice);
-
-        alert("Your notice has been posted successfully!");
-
-        postNoticeForm.reset();
-
-        // Update search results if a keyword is active.
-        if (searchInput && searchInput.value.trim()) {
-            searchWholeWebsite();
-        }
-
-        document.getElementById("notices").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        // No announcement will be added to Latest Notices.
+        // The entered information will remain in the form.
     });
 }
 
@@ -164,20 +111,24 @@ if (themeToggle) {
 
         if (isDarkMode) {
             themeToggle.textContent = "🌙";
+
             themeToggle.setAttribute(
                 "aria-label",
                 "Switch to light mode"
             );
+
             themeToggle.setAttribute(
                 "title",
                 "Switch to light mode"
             );
         } else {
             themeToggle.textContent = "☀️";
+
             themeToggle.setAttribute(
                 "aria-label",
                 "Switch to dark mode"
             );
+
             themeToggle.setAttribute(
                 "title",
                 "Switch to dark mode"
@@ -207,6 +158,7 @@ let searchMatches = [];
 
 
 // CONTENT AREAS TO SEARCH
+
 const searchableSelectors = [
     ".topbar",
     ".header",
@@ -242,6 +194,7 @@ const searchableSelectors = [
 
 
 // GET SEARCHABLE ELEMENTS
+
 function getSearchableElements() {
     const elements = new Set();
 
@@ -257,7 +210,7 @@ function getSearchableElements() {
         });
     });
 
-    // Include every notice, including newly posted notices.
+    // Include existing notices.
     document.querySelectorAll(".notice").forEach(element => {
         elements.add(element);
     });
@@ -267,6 +220,7 @@ function getSearchableElements() {
 
 
 // REMOVE OLD WORD HIGHLIGHTS
+
 function clearWordHighlights() {
     document.querySelectorAll("mark.search-word-highlight").forEach(mark => {
         const parent = mark.parentNode;
@@ -280,6 +234,7 @@ function clearWordHighlights() {
 
 
 // REMOVE SECTION OUTLINES
+
 function clearSectionHighlights() {
     document.querySelectorAll(".search-highlight").forEach(element => {
         element.classList.remove("search-highlight");
@@ -288,13 +243,15 @@ function clearSectionHighlights() {
 
 
 // CLEAR ALL SEARCH HIGHLIGHTS
+
 function clearSearchHighlights() {
     clearWordHighlights();
     clearSectionHighlights();
 }
 
 
-// HIGHLIGHT WORDS WITHOUT REPLACING ORIGINAL HTML
+// HIGHLIGHT MATCHING WORDS
+
 function highlightWords(root, keyword) {
     if (!root || !keyword) return;
 
@@ -357,6 +314,7 @@ function highlightWords(root, keyword) {
             }
 
             const mark = document.createElement("mark");
+
             mark.className = "search-word-highlight";
             mark.textContent = matchedText;
 
@@ -377,6 +335,7 @@ function highlightWords(root, keyword) {
 
 
 // SHOW SEARCH MESSAGE
+
 function showSearchMessage(message, isError = false) {
     if (!searchResultsMessage) return;
 
@@ -391,6 +350,7 @@ function showSearchMessage(message, isError = false) {
 
 
 // RESET SEARCH
+
 function resetWebsiteSearch() {
     clearSearchHighlights();
 
@@ -399,7 +359,10 @@ function resetWebsiteSearch() {
     if (searchResultsMessage) {
         searchResultsMessage.hidden = true;
         searchResultsMessage.textContent = "";
-        searchResultsMessage.classList.remove("search-no-results");
+
+        searchResultsMessage.classList.remove(
+            "search-no-results"
+        );
     }
 
     if (clearSearchButton) {
@@ -409,6 +372,7 @@ function resetWebsiteSearch() {
 
 
 // SEARCH WEBSITE CONTENT
+
 function searchWholeWebsite() {
     if (!searchInput) return;
 
@@ -433,15 +397,18 @@ function searchWholeWebsite() {
     const matchedElements = new Set();
 
     // Find matching sections without counting nested sections twice.
+
     searchableElements.forEach(element => {
         const text = element.textContent || "";
 
         if (text.toLowerCase().includes(keyword.toLowerCase())) {
+
             const hasMatchedParent = [...matchedElements].some(parent =>
                 parent.contains(element)
             );
 
             if (!hasMatchedParent) {
+
                 [...matchedElements].forEach(existing => {
                     if (element.contains(existing)) {
                         matchedElements.delete(existing);
@@ -457,7 +424,8 @@ function searchWholeWebsite() {
 
     if (searchMatches.length === 0) {
         showSearchMessage(
-            'No results found for "' + keyword +
+            'No results found for "' +
+            keyword +
             '". Please try another keyword.',
             true
         );
@@ -465,9 +433,11 @@ function searchWholeWebsite() {
         return;
     }
 
-    // Highlight the exact matching words.
+    // Highlight matching sections and words.
+
     searchMatches.forEach(element => {
         element.classList.add("search-highlight");
+
         highlightWords(element, keyword);
     });
 
@@ -481,6 +451,7 @@ function searchWholeWebsite() {
 
 
 // SEARCH WHILE TYPING
+
 if (searchInput) {
     searchInput.addEventListener("input", function() {
         searchWholeWebsite();
@@ -489,6 +460,7 @@ if (searchInput) {
 
 
 // SEARCH BUTTON
+
 if (noticeSearchForm) {
     noticeSearchForm.addEventListener("submit", function(event) {
         event.preventDefault();
@@ -508,6 +480,7 @@ if (noticeSearchForm) {
 
 
 // CLEAR SEARCH BUTTON
+
 if (clearSearchButton) {
     clearSearchButton.addEventListener("click", function() {
         if (searchInput) {
@@ -520,7 +493,8 @@ if (clearSearchButton) {
 }
 
 
-// CLEAR SEARCH USING THE KEYBOARD
+// CLEAR SEARCH USING KEYBOARD
+
 if (searchInput) {
     searchInput.addEventListener("search", function() {
         if (!this.value.trim()) {
