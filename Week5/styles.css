@@ -1126,6 +1126,286 @@ body.dark-mode .school-motto {
     }
 }
 
+
+/* ========================================
+   COMPLETE DARK MODE
+   ANDUYAN NATIONAL HIGH SCHOOL
+======================================== */
+
+/* SMOOTH THEME TRANSITION */
+body,
+.header,
+.navbar,
+.topbar,
+.notices-section,
+.notice,
+.post-notice-card,
+.bottom-card,
+.announcement-details,
+.about-section,
+.nav-search,
+.search-results-message,
+.auth-box,
+.footer,
+input,
+textarea,
+select {
+    transition: background-color .3s ease,
+                color .3s ease,
+                border-color .3s ease;
+}
+
+/* MAIN BACKGROUND */
+body.dark-mode {
+    background: #151515;
+    color: #f1f1f1;
+}
+
+/* TOPBAR */
+body.dark-mode .topbar {
+    background: #111;
+    color: #eee;
+}
+
+/* HEADER */
+body.dark-mode .header {
+    background: #252525;
+    border-bottom-color: #e7b52e;
+}
+
+body.dark-mode .header-text h1 {
+    color: #f2cf75;
+}
+
+body.dark-mode .header-text p {
+    color: #eee;
+}
+
+/* NAVIGATION */
+body.dark-mode .navbar {
+    background: #1b1b1b;
+}
+
+body.dark-mode .navbar a {
+    color: #eee;
+}
+
+body.dark-mode .navbar a:hover,
+body.dark-mode .navbar a.active {
+    background: #e7b52e;
+    color: #252525;
+}
+
+/* SEARCH BAR */
+body.dark-mode .nav-search {
+    background: #303030;
+    border-color: #e7b52e;
+}
+
+body.dark-mode .nav-search input {
+    color: #fff;
+}
+
+body.dark-mode .nav-search input::placeholder {
+    color: #bbb;
+}
+
+body.dark-mode .search-icon {
+    color: #f2cf75;
+}
+
+body.dark-mode .clear-search {
+    background: #555;
+    color: white;
+}
+
+/* SEARCH RESULTS */
+body.dark-mode .search-results-message {
+    background: #292929;
+    color: #f2cf75;
+    border-left-color: #e7b52e;
+}
+
+body.dark-mode .search-no-results {
+    color: #ff8a8a;
+}
+
+/* THEME BUTTON */
+body.dark-mode .theme-toggle {
+    background: #333;
+    border-color: #e7b52e;
+}
+
+/* LATEST NOTICES */
+body.dark-mode .notices-section {
+    background: #252525;
+    border-color: #444;
+    border-top-color: #e7b52e;
+}
+
+body.dark-mode .notices-section h2 {
+    color: #f2cf75;
+}
+
+body.dark-mode .notices-section .subtitle {
+    color: #ccc;
+}
+
+body.dark-mode .notice {
+    background: #333;
+    border-color: #555;
+    border-left-color: #e7b52e;
+}
+
+body.dark-mode .notice h3 {
+    color: #f2cf75;
+}
+
+body.dark-mode .notice p {
+    color: #eee;
+}
+
+/* POST A NOTICE */
+body.dark-mode .post-notice-card {
+    background: #252525;
+    border-color: #444;
+    border-top-color: #e7b52e;
+}
+
+body.dark-mode .post-notice-card h2,
+body.dark-mode .post-notice-card label {
+    color: #f2cf75;
+}
+
+body.dark-mode .post-notice-card .subtitle {
+    color: #ccc;
+}
+
+body.dark-mode .post-notice-card input,
+body.dark-mode .post-notice-card select,
+body.dark-mode .post-notice-card textarea {
+    background: #333;
+    color: white;
+    border-color: #555;
+}
+
+body.dark-mode .post-notice-card input::placeholder,
+body.dark-mode .post-notice-card textarea::placeholder {
+    color: #bbb;
+}
+
+/* MISSION AND VISION */
+body.dark-mode .bottom-card {
+    background: #252525;
+    border-color: #444;
+}
+
+body.dark-mode .priority h5 {
+    color: #f2cf75;
+}
+
+body.dark-mode .priority p,
+body.dark-mode .priority ul {
+    color: #eee;
+}
+
+/* SCHOOL HIGHLIGHTS */
+body.dark-mode .highlight-images p {
+    color: #eee;
+}
+
+/* ANNOUNCEMENT */
+body.dark-mode .announcement-details {
+    background: #252525;
+    border-color: #444;
+}
+
+body.dark-mode .announcement-details h2 {
+    color: #f2cf75;
+}
+
+body.dark-mode .announcement-details p {
+    color: #eee;
+}
+
+/* ABOUT, FACILITIES, GRADE LEVEL, CONTACT */
+body.dark-mode .about-section {
+    background: #252525;
+    border-color: #444;
+    border-top-color: #e7b52e;
+}
+
+body.dark-mode .about-section h2,
+body.dark-mode .about-section h3 {
+    color: #f2cf75;
+}
+
+body.dark-mode .about-section p,
+body.dark-mode .about-section ul {
+    color: #eee;
+}
+
+body.dark-mode .school-motto {
+    color: #f2cf75 !important;
+}
+
+/* LOGIN AND REGISTRATION */
+body.dark-mode .auth-box {
+    background: #252525;
+    color: white;
+}
+
+body.dark-mode .auth-box h2,
+body.dark-mode .auth-box label,
+body.dark-mode .close-btn {
+    color: #f2cf75;
+}
+
+body.dark-mode .auth-box p {
+    color: #eee;
+}
+
+body.dark-mode .auth-box input {
+    background: #333;
+    color: white;
+    border-color: #555;
+}
+
+body.dark-mode .auth-box input::placeholder {
+    color: #bbb;
+}
+
+body.dark-mode .switch-text a {
+    color: #f2cf75;
+}
+
+/* FOOTER */
+body.dark-mode .footer {
+    background: #111;
+    color: #eee;
+    border-top-color: #e7b52e;
+}
+
+/* GENERAL INPUTS */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    color-scheme: dark;
+}
+
+/* SEARCH HIGHLIGHT */
+body.dark-mode .search-word-highlight {
+    background: #e7b52e;
+    color: #222;
+}
+
+/* MOBILE SUPPORT */
+@media (max-width: 768px) {
+    body.dark-mode .navbar {
+        background: #1b1b1b;
+    }
+}
+
 @media (max-width: 480px) {
 
     .hero {

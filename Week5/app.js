@@ -407,75 +407,98 @@ if (postNoticeForm) {
 
 /* ========================================
    7. LIGHT AND DARK MODE
+   COMPLETE THEME FUNCTIONALITY
 ======================================== */
 
 const themeToggle = document.getElementById("themeToggle");
 
+// Restore saved theme when website loads
+function loadSavedTheme() {
 
-// Restore saved theme
-try {
+    let savedTheme = "light";
 
-    if (localStorage.getItem("anhs-theme") === "dark") {
-        document.body.classList.add("dark-mode");
+    try {
+        savedTheme = localStorage.getItem("anhs-theme") || "light";
+    } catch (error) {
+        console.warn("Unable to load saved theme.");
     }
 
-} catch (error) {
+    document.body.classList.toggle(
+        "dark-mode",
+        savedTheme === "dark"
+    );
 
-    console.warn("Theme preference could not be restored.");
-
+    updateThemeButton();
 }
 
 
+// Update theme toggle icon and accessibility label
 function updateThemeButton() {
 
     if (!themeToggle) return;
 
-    const dark =
+    const isDarkMode =
         document.body.classList.contains("dark-mode");
 
-    themeToggle.textContent = dark ? "🌙" : "☀️";
+    if (isDarkMode) {
 
-    themeToggle.setAttribute(
-        "aria-label",
-        dark ? "Switch to light mode" : "Switch to dark mode"
-    );
+        themeToggle.textContent = "🌙";
 
-    themeToggle.title =
-        dark ? "Switch to light mode" : "Switch to dark mode";
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+
+        themeToggle.title = "Switch to light mode";
+
+    } else {
+
+        themeToggle.textContent = "☀️";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+        themeToggle.title = "Switch to dark mode";
+
+    }
 
 }
 
 
-updateThemeButton();
-
-
+// Toggle between light and dark mode
 if (themeToggle) {
 
-    themeToggle.addEventListener("click", () => {
+    themeToggle.addEventListener("click", function() {
 
-        document.body.classList.toggle("dark-mode");
+        const isDarkMode =
+            document.body.classList.toggle("dark-mode");
 
-        const dark =
-            document.body.classList.contains("dark-mode");
-
+        // Save selected theme
         try {
 
             localStorage.setItem(
                 "anhs-theme",
-                dark ? "dark" : "light"
+                isDarkMode ? "dark" : "light"
             );
 
         } catch (error) {
 
-            console.warn("Theme preference could not be saved.");
+            console.warn("Unable to save theme preference.");
 
         }
 
+        // Update icon
         updateThemeButton();
 
     });
 
 }
+
+
+// Apply saved theme on page load
+loadSavedTheme();
 
 
 /* ========================================
